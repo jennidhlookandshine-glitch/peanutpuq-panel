@@ -1,0 +1,304 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+}
+
+/* Fondo general cremita tipo maní */
+body {
+  background: #fff7e6;
+}
+
+/* Contenedor principal de la app */
+.app {
+  min-height: 100vh;
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* Tarjeta central de la portada */
+.app-card {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 3rem 3.5rem;          /* antes 2rem 2.5rem */
+  border-radius: 24px;           /* un poco más redondeado */
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Header con logo y textos */
+.app-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+  margin-bottom: 2.5rem;
+}
+
+.app-logo {
+  width: 200px;                  /* antes 160px */
+  height: auto;
+  border-radius: 999px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.app-header h1 {
+  font-size: 3.4rem;             /* antes 3rem */
+  color: #264653;
+}
+
+.app-header p {
+  font-size: 1.15rem;            /* antes 1.05rem */
+  color: #5a5a5a;
+}
+
+/* Contenedor de los botones principales */
+.home-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;                     /* antes 0.75rem */
+  justify-content: center;
+}
+
+/* Estilo de los botones */
+.home-button {
+  padding: 1rem 2.4rem;          /* antes 0.9rem 1.9rem */
+  border-radius: 999px;
+  border: 1px solid #e0c3a5;
+  background: #ffffff;
+  color: #264653;
+  font-weight: 600;
+  font-size: 1rem;               /* un pelín más grande */
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+  transition: transform 0.1s ease, box-shadow 0.1s ease,
+    background 0.1s ease, border-color 0.1s ease, color 0.1s ease;
+}
+
+/* Botón principal (Pedidos) */
+.home-button.primary {
+  background: #2a9d8f;
+  color: #ffffff;
+  border-color: #2a9d8f;
+}
+
+/* Resto de botones con un toque de color suave */
+.home-button:not(.primary) {
+  background: #ffe8c2;
+  border-color: #f4b87d;
+}
+
+.home-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.16);
+}
+
+/* Páginas internas (Inventario, Pedidos, etc.) */
+.page {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 3rem 4rem;
+}
+
+.page h2 {
+  font-size: 1.9rem;
+  margin-bottom: 0.5rem;
+  color: #264653;
+  text-align: left;
+}
+
+.page p {
+  margin-bottom: 1.5rem;
+  color: #5a5a5a;
+  text-align: left;
+}
+
+/* Tabla general (inventario y pedidos) */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.14);
+}
+
+.table th,
+.table td {
+  padding: 1.3rem 1.8rem;
+  font-size: 1.1rem;
+}
+
+.table thead {
+  background: #f4b87d;
+  color: #264653;
+}
+
+.table tbody tr:nth-child(even) {
+  background: #fff7e6;
+}
+
+.row-low-stock {
+  background: #ffe0e0 !important;
+}
+
+/* Fila en alerta para insumos (stock actual <= stock mínimo) */
+.row-alerta {
+  background: #ffe0e0 !important;
+}
+
+
+/* Botones para ajustar stock */
+.stock-button {
+  padding: 0.35rem 0.7rem;
+  margin-right: 0.4rem;
+  border-radius: 999px;
+  border: 1px solid #e0c3a5;
+  background: #ffe8c2;
+  color: #264653;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.1s ease, transform 0.1s ease;
+}
+
+.stock-button.plus {
+  background: #2a9d8f;
+  border-color: #2a9d8f;
+  color: #ffffff;
+}
+
+.stock-button:hover {
+  transform: translateY(-1px);
+}
+
+/* Formulario de pedidos */
+.pedido-form {
+  display: grid;
+  grid-template-columns: 2fr 2fr 0.8fr 1.2fr 1.2fr auto;
+  gap: 0.75rem;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.pedido-form input,
+.pedido-form select {
+  padding: 0.6rem 0.8rem;
+  border-radius: 10px;
+  border: 1px solid #e0c3a5;
+  font-size: 0.95rem;
+}
+
+.pedido-form button {
+  white-space: nowrap;
+}
+
+/* Footer (si lo usas más adelante) */
+.app-footer {
+  margin-top: 1.5rem;
+  font-size: 0.8rem;
+  color: #8c6f4e;
+  opacity: 0.9;
+}
+
+/* --------- Estadísticas (tarjetas/cuadritos) ---------- */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);  /* una columna que ocupa todo */
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 100%;
+  margin: 1.5rem auto 2.5rem;
+}
+
+.stats-card {
+  background: #ffe8c2;
+  border-radius: 16px;
+  padding: 1.5rem 2rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  text-align: left;
+}
+
+.stats-card h3 {
+  margin-bottom: 0.75rem;
+  color: #264653;
+}
+
+.stats-card-full {
+  grid-column: 1 / -1;  /* ya ocupa todo el ancho, pero se mantiene por claridad */
+}
+
+.stats-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 0;
+}
+
+.stats-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.95rem;
+  margin-bottom: 0.3rem;
+}
+
+/* Barra de navegación inferior en páginas internas */
+.bottom-nav {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+}
+
+/* Versión móvil */
+@media (max-width: 600px) {
+  .app {
+    padding: 1.5rem 1rem;
+  }
+
+  .app-card {
+    width: 100%;
+    padding: 1.5rem 1.25rem;
+  }
+
+  .app-header h1 {
+    font-size: 2rem;
+  }
+
+  .home-buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .home-button {
+    width: 100%;
+    text-align: center;
+  }
+
+  .page {
+    padding: 1.5rem 1rem;
+  }
+
+  .page h2,
+  .page p {
+    text-align: center;
+  }
+
+  .pedido-form {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-grid {
+    max-width: 100%;
+  }
+}
+
+
